@@ -48,10 +48,13 @@ on:
         default: ''
         type: string
       runner:
-        # App Store Connect enforces an SDK floor on UPLOADS (2026: iOS 26 SDK),
-        # which macos-15 cannot meet. Only uploads have the floor -- a caller's
-        # own test job can stay on the older, stabler image.
-        default: 'macos-26'
+        # App Store Connect enforces an SDK floor on UPLOADS, and it moves every
+        # spring: from April 2027 the iOS 27 SDK (ITMS-90725 warns beforehand).
+        # Xcode 27 is not on macos-26 -- it has its own xcode-27 label (macOS 27,
+        # arm64), where "Select the newest Xcode" below picks the newest 27.x.
+        # Only uploads have the floor -- a caller's own test job can stay on the
+        # older, stabler image.
+        default: 'xcode-27'
         type: string
       timeout-minutes:
         default: 45

@@ -145,8 +145,9 @@ Decisions that were inconsistent across the six repos and are now settled here:
 - **Tags.** `vX.Y.Z` raises the marketing version (first external build waits on
   Beta App Review); `vX.Y.Z-bN` re-releases the same version, usually review-free.
   The tag is validated against the project at that commit.
-- **Runners.** Uploads need `macos-26` (App Store Connect enforces an SDK floor on
-  uploads only); a caller's own tests can stay on the cheaper, stabler image.
+- **Runners.** Uploads run on `xcode-27`, because App Store Connect enforces an SDK
+  floor on uploads only (the iOS 27 SDK from April 2027), and Xcode 27 isn't on the
+  `macos-26` image. A caller's own tests can stay on `macos-26`, the stabler image.
   Every signing job carries `timeout-minutes`, because a signing step that raises
   a SecurityAgent GUI prompt hangs forever instead of failing.
 - **macOS archives are ad-hoc signed.** Automatic signing wants a Mac development
